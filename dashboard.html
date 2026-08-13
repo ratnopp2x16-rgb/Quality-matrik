@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quality Matrik 3000 MTD PT.WPS</title>
+<style>
+:root {
+  --navy:#0b1f3a;
+  --blue:#1261a0;
+  --cyan:#1597d0;
+  --bg:#eef3f8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Segoe UI,Arial,sans-serif;background:var(--bg)}
+.topbar{
+  height:64px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 16px;
+  background:linear-gradient(120deg,var(--navy),var(--blue));
+  color:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+  position:relative;
+  z-index:20;
+}
+.brand{font-size:15px;
+  font-weight:800;
+  margin-right:auto;
+  white-space:nowrap;
+}
+.nav{display:flex;gap:8px}
+.nav button{
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.10);
+  color:white;
+  border-radius:9px;
+  padding:11px 24px;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+.nav button:hover{background:rgba(255,255,255,.20)}
+.nav button.active{background:#fff;color:var(--blue)}
+.dashboard{height:calc(100vh - 64px);width:100%;position:relative}
+.frame{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#fff;
+  display:none;
+}
+.frame.active{display:block}
+@media(max-width:700px){
+  .topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 10px}
+  .brand{width:100%;font-size:15px}
+  .nav{
+    width:100%;
+    position:static;
+    transform:none;
+    justify-content:center;
+  }
+  .nav button{flex:0 1 auto;padding:9px 18px;font-size:14px}
+  .dashboard{height:calc(100vh - 104px)}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Quality Matrik 3000 MTD PT.WPS</div>
+  <div class="nav">
+    <button id="btnRefinery" class="active" onclick="showDashboard('refinery')">Refinery</button>
+    <button id="btnFractination" onclick="showDashboard('fractination')">Fractination</button>
+  </div>
+</div>
+
+<div class="dashboard">
+  <iframe id="refinery" class="frame active" title="Quality Matrik Refinery 3000 MTD PT.WPS"
+          srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Quality Matrik Refinery 3000 MTD PT.WPS&lt;/title&gt;
+&lt;style&gt;
+:root{--navy:#0b1f3a;--blue:#1261a0;--cyan:#1597d0;--bg:#f4f7fb;--card:#fff;--text:#17233a;--muted:#667085;--line:#dbe3ee;--good:#087f5b;--warn:#b7791f}
+*{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.header{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.header h1{margin:0;font-size:25px}.header p{margin:5px 0 0;opacity:.82;font-size:13px}
+.badge{background:rgba(255,255,255,.12);padding:10px 14px;border-radius:10px;font-size:12px}
+.container{max-width:1500px;margin:auto;padding:20px}
+.controls,.panel,.metric-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px rgba(16,24,40,.05)}
+.controls{padding:16px;display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:180px}.field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+select,input{border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;font-size:14px;background:#fff;color:var(--text);outline:none}
+select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(21,151,208,.12)}
+button{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+button.secondary{background:#eef4fa;color:var(--blue);border:1px solid #d5e4f2}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.metric-card{padding:15px}.metric-card .label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}.metric-card .value{font-size:25px;font-weight:800;margin-top:7px}.metric-card .unit{font-size:11px;color:var(--muted)}
+.section-title{font-size:17px;font-weight:800;margin:4px 0 12px}
+.main-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:18px}
+.panel{padding:18px;margin-bottom:18px}.panel h2{margin:0 0 14px;font-size:16px}
+.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;min-width:900px}.data-table th{background:#edf4fb;color:#314158;font-size:11px;text-transform:uppercase;padding:11px 9px;text-align:left;border-bottom:1px solid var(--line)}.data-table td{padding:10px 9px;border-bottom:1px solid #edf0f4;font-size:13px}.data-table tr:hover{background:#f8fbfe}
+.input-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.input-grid .field{min-width:0}.input-grid input{width:100%}
+.cpo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cpo-item{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fafcff}.cpo-item b{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.cpo-item span{font-size:17px;font-weight:800}
+.bar{height:10px;background:#e9eef5;border-radius:99px;overflow:hidden}.bar&gt;span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}
+.chart-row{display:grid;grid-template-columns:125px 1fr 65px;gap:10px;align-items:center;margin:11px 0;font-size:12px}.chart-row .v{text-align:right;font-weight:700}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:#7b8798;font-size:11px;padding:10px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.main-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,1fr)}.container{padding:12px}.header{padding:16px}.input-grid{grid-template-columns:1fr}.cpo-grid{grid-template-columns:1fr}}
+
+.spec-panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px rgba(16,24,40,.05);padding:18px;margin-bottom:18px}
+.spec-title{text-align:center;font-size:19px;font-weight:800;margin:0 0 14px;color:var(--navy)}
+.spec-subtitle{text-align:center;font-size:12px;color:var(--muted);margin:-6px 0 14px}
+.spec-table{width:100%;border-collapse:collapse;min-width:1050px}
+.spec-table th,.spec-table td{border:1px solid #d9dee7;padding:8px 9px;text-align:center;font-size:12px}
+.spec-table thead th{background:#edf4fb;font-weight:800;color:#1e3552}
+.spec-table .group-cpo{background:#e9f5ea;color:#176b36}
+.spec-table .group-rbd{background:#e8f0fb;color:#174a8b}
+.spec-table td.remark{text-align:left;white-space:nowrap}
+.cpo1{background:#c94f4f;color:#fff;font-weight:800}.cpo2{background:#f7be8d}.cpo3{background:#9dbd5c}.cpo4{background:#6fa4cf;color:#fff}.cpo5{background:#ed7008;color:#fff}.cpo6{background:#3bb4b7;color:#fff}.cpo7{background:#c9c3a1}.cpo8{background:#f21d1d;color:#fff}
+.rpoA{background:#ffff00}.rpoB{background:#e87500;color:#111}.rpoC{background:#b2a0ca}.rpoD{background:#b8dce7}.rpoE{background:#c6c29d}.rpoF{background:#ead4df}.rpoG{background:#f8bd8f}
+@media(max-width:650px){.spec-panel{padding:10px}.spec-table th,.spec-table td{font-size:10px;padding:6px}}
+
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;header&quot;&gt;
+  &lt;div&gt;&lt;h1&gt;Quality Matrik Refinery 3000 MTD PT.WPS&lt;/h1&gt;&lt;p&gt;Monitoring parameter operasi berdasarkan Row Material (CPO) dan Product (RBDPO)&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;badge&quot;&gt;INPUT DATA • INTERACTIVE • STANDALONE HTML&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;container&quot;&gt;
+
+  &lt;div class=&quot;spec-panel&quot;&gt;
+    &lt;div class=&quot;spec-title&quot;&gt;KETERANGAN&lt;/div&gt;
+    &lt;div class=&quot;spec-subtitle&quot;&gt;Raw Material (CPO) &amp;amp; Product (RBDPO)&lt;/div&gt;
+    &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table class=&quot;spec-table&quot;&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;CPO&lt;/th&gt;
+            &lt;th colspan=&quot;4&quot; class=&quot;group-cpo&quot;&gt;Raw material (CPO)&lt;/th&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;RPO&lt;/th&gt;
+            &lt;th colspan=&quot;3&quot; class=&quot;group-rbd&quot;&gt;Product (RBDPO)&lt;/th&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;Remarks&lt;/th&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;th&gt;FFA&lt;/th&gt;&lt;th&gt;PV&lt;/th&gt;&lt;th&gt;DOBI&lt;/th&gt;&lt;th&gt;PC&lt;/th&gt;
+            &lt;th&gt;FFA&lt;/th&gt;&lt;th&gt;Color&lt;/th&gt;&lt;th&gt;PC&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;&lt;td class=&quot;cpo1&quot;&gt;1&lt;/td&gt;&lt;td&gt;4.5 Max&lt;/td&gt;&lt;td&gt;1.5 max&lt;/td&gt;&lt;td&gt;2.3 min&lt;/td&gt;&lt;td&gt;15 max&lt;/td&gt;&lt;td class=&quot;rpoA&quot;&gt;&lt;b&gt;A&lt;/b&gt;&lt;/td&gt;&lt;td&gt;0.05 Max&lt;/td&gt;&lt;td class=&quot;rpoA&quot;&gt;1.50 Max&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td class=&quot;remark&quot;&gt;To produce olein super 1,8 R&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class=&quot;cpo2&quot;&gt;2&lt;/td&gt;&lt;td&gt;5.0 Max&lt;/td&gt;&lt;td&gt;2.0 max&lt;/td&gt;&lt;td&gt;2.2 min&lt;/td&gt;&lt;td&gt;15 max&lt;/td&gt;&lt;td class=&quot;rpoB&quot;&gt;&lt;b&gt;B&lt;/b&gt;&lt;/td&gt;&lt;td&gt;0.06 Max&lt;/td&gt;&lt;td class=&quot;rpoB&quot;&gt;1.70 Max&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td class=&quot;remark&quot;&gt;To produce olein 2,0 R&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class=&quot;cpo3&quot;&gt;3&lt;/td&gt;&lt;td&gt;5.5 Max&lt;/td&gt;&lt;td&gt;2.3 max&lt;/td&gt;&lt;td&gt;2.1 min&lt;/td&gt;&lt;td&gt;15 max&lt;/td&gt;&lt;td class=&quot;rpoC&quot;&gt;&lt;b&gt;C&lt;/b&gt;&lt;/td&gt;&lt;td&gt;0.08 Max&lt;/td&gt;&lt;td class=&quot;rpoC&quot;&gt;2.30 Max&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td class=&quot;remark&quot;&gt;To produce olein China Spect 2,6 Max&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class=&quot;cpo4&quot;&gt;4&lt;/td&gt;&lt;td&gt;6.0 Max&lt;/td&gt;&lt;td&gt;2.6 max&lt;/td&gt;&lt;td&gt;2.0 min&lt;/td&gt;&lt;td&gt;20 max&lt;/td&gt;&lt;td class=&quot;rpoD&quot;&gt;&lt;b&gt;D&lt;/b&gt;&lt;/td&gt;&lt;td&gt;0.08 Max&lt;/td&gt;&lt;td class=&quot;rpoD&quot;&gt;2.60 Max&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td class=&quot;remark&quot;&gt;Normal Poram ROL Poram FOB 3.0&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class=&quot;cpo5&quot;&gt;5&lt;/td&gt;&lt;td&gt;6.5 Max&lt;/td&gt;&lt;td&gt;2.6 max&lt;/td&gt;&lt;td&gt;1.9 min&lt;/td&gt;&lt;td&gt;20 max&lt;/td&gt;&lt;td class=&quot;rpoE&quot;&gt;&lt;b&gt;E&lt;/b&gt;&lt;/td&gt;&lt;td&gt;0.08 Max&lt;/td&gt;&lt;td class=&quot;rpoE&quot;&gt;2.70 Max&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td class=&quot;remark&quot;&gt;RPO Poram Spect 3.0 R&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class=&quot;cpo6&quot;&gt;6&lt;/td&gt;&lt;td&gt;7.0 Max&lt;/td&gt;&lt;td&gt;2.8 max&lt;/td&gt;&lt;td&gt;1.8 min&lt;/td&gt;&lt;td&gt;25 max&lt;/td&gt;&lt;td class=&quot;rpoF&quot;&gt;&lt;b&gt;F&lt;/b&gt;&lt;/td&gt;&lt;td&gt;0.10 Max&lt;/td&gt;&lt;td class=&quot;rpoF&quot;&gt;4.50 Max&lt;/td&gt;&lt;td&gt;*5.0&lt;/td&gt;&lt;td class=&quot;remark&quot;&gt;Repsol spec&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class=&quot;cpo7&quot;&gt;7&lt;/td&gt;&lt;td&gt;7.5 Max&lt;/td&gt;&lt;td&gt;3.0 max&lt;/td&gt;&lt;td&gt;1.6 min&lt;/td&gt;&lt;td&gt;30 max&lt;/td&gt;&lt;td class=&quot;rpoG&quot;&gt;&lt;b&gt;G&lt;/b&gt;&lt;/td&gt;&lt;td&gt;0.20 Max&lt;/td&gt;&lt;td class=&quot;rpoG&quot;&gt;5.00 Max&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td class=&quot;remark&quot;&gt;Biodiesel&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class=&quot;cpo8&quot;&gt;8&lt;/td&gt;&lt;td&gt;8.0 Max&lt;/td&gt;&lt;td&gt;3.0 max&lt;/td&gt;&lt;td&gt;1.5 min&lt;/td&gt;&lt;td&gt;30 max&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td class=&quot;remark&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;controls&quot;&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Row Material (CPO)&lt;/label&gt;&lt;select id=&quot;rowSelect&quot;&gt;&lt;/select&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Product (RBDPO)&lt;/label&gt;&lt;select id=&quot;productSelect&quot;&gt;&lt;/select&gt;&lt;/div&gt;
+    &lt;button onclick=&quot;loadSelected()&quot;&gt;Tampilkan Data&lt;/button&gt;
+    &lt;button class=&quot;secondary&quot; onclick=&quot;resetInputs()&quot;&gt;Reset ke Data Excel&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;cards&quot;&gt;
+    &lt;div class=&quot;metric-card&quot;&gt;&lt;div class=&quot;label&quot;&gt;Flowrate&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;cardFlow&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;MT/day&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;metric-card&quot;&gt;&lt;div class=&quot;label&quot;&gt;Steam&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;cardSteam&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;MT/day&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;metric-card&quot;&gt;&lt;div class=&quot;label&quot;&gt;Power&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;cardPower&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;kW/MT&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;metric-card&quot;&gt;&lt;div class=&quot;label&quot;&gt;Yield&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;cardYield&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;%&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;metric-card&quot;&gt;&lt;div class=&quot;label&quot;&gt;BE&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;cardBE&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;kg/MT&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;main-grid&quot;&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;panel&quot;&gt;
+        &lt;h2&gt;Flow &amp; Consumption&lt;/h2&gt;
+        &lt;div class=&quot;table-wrap&quot;&gt;
+          &lt;table class=&quot;data-table&quot;&gt;
+            &lt;thead&gt;&lt;tr&gt;
+              &lt;th&gt;Parameter&lt;/th&gt;&lt;th&gt;BE (kg/MT)&lt;/th&gt;&lt;th&gt;PA (Kg/MT)&lt;/th&gt;&lt;th&gt;Flowrate (MT/day)&lt;/th&gt;&lt;th&gt;Steam (MT/day)&lt;/th&gt;
+              &lt;th&gt;Power (kW/MT)&lt;/th&gt;&lt;th&gt;Diesel (L/MT)&lt;/th&gt;&lt;th&gt;Water (m³/MT)&lt;/th&gt;&lt;th&gt;Waste (kg/MT)&lt;/th&gt;&lt;th&gt;Yield (%)&lt;/th&gt;
+            &lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;&lt;tr id=&quot;mainRow&quot;&gt;&lt;/tr&gt;&lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;panel&quot;&gt;
+        &lt;h2&gt;Input Data — Flow &amp; Consumption&lt;/h2&gt;
+        &lt;div class=&quot;input-grid&quot;&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;BE (kg/MT)&lt;/label&gt;&lt;input id=&quot;be&quot; type=&quot;number&quot; step=&quot;0.01&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;PA (Kg/MT)&lt;/label&gt;&lt;input id=&quot;pa&quot; type=&quot;number&quot; step=&quot;0.01&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Flowrate (MT/day)&lt;/label&gt;&lt;input id=&quot;flowrate&quot; type=&quot;number&quot; step=&quot;1&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Steam (MT/day)&lt;/label&gt;&lt;input id=&quot;steam&quot; type=&quot;number&quot; step=&quot;0.01&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Power (kW/MT)&lt;/label&gt;&lt;input id=&quot;power&quot; type=&quot;number&quot; step=&quot;0.01&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Diesel (L/MT)&lt;/label&gt;&lt;input id=&quot;diesel&quot; type=&quot;number&quot; step=&quot;0.01&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Water (m³/MT)&lt;/label&gt;&lt;input id=&quot;water&quot; type=&quot;number&quot; step=&quot;0.01&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Waste (kg/MT)&lt;/label&gt;&lt;input id=&quot;waste&quot; type=&quot;number&quot; step=&quot;0.01&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Yield (%)&lt;/label&gt;&lt;input id=&quot;yield&quot; type=&quot;number&quot; step=&quot;0.01&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;br&gt;&lt;button onclick=&quot;applyInputs()&quot;&gt;Apply Input&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+      &lt;div class=&quot;panel&quot;&gt;
+        &lt;h2&gt;Raw Material (CPO)&lt;/h2&gt;
+        &lt;div class=&quot;cpo-grid&quot;&gt;
+          &lt;div class=&quot;cpo-item&quot;&gt;&lt;b&gt;CPO Grade&lt;/b&gt;&lt;span id=&quot;cpoGrade&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cpo-item&quot;&gt;&lt;b&gt;FFA&lt;/b&gt;&lt;span id=&quot;cpoFFA&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cpo-item&quot;&gt;&lt;b&gt;PV&lt;/b&gt;&lt;span id=&quot;cpoPV&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cpo-item&quot;&gt;&lt;b&gt;DOBI&lt;/b&gt;&lt;span id=&quot;cpoDOBI&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cpo-item&quot;&gt;&lt;b&gt;Product&lt;/b&gt;&lt;span id=&quot;cpoProduct&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cpo-item&quot;&gt;&lt;b&gt;Row&lt;/b&gt;&lt;span id=&quot;cpoRow&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;panel&quot;&gt;
+        &lt;h2&gt;Consumption Profile&lt;/h2&gt;
+        &lt;div id=&quot;bars&quot;&gt;&lt;/div&gt;
+        &lt;p class=&quot;note&quot;&gt;Bar ditampilkan relatif terhadap nilai tertinggi dari parameter yang sedang dipilih. Nilai numerik tetap mengikuti input aktual.&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;panel&quot;&gt;
+        &lt;h2&gt;Ringkasan&lt;/h2&gt;
+        &lt;p class=&quot;note&quot; id=&quot;summary&quot;&gt;Pilih Row Material dan Product untuk menampilkan data.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;footer&quot;&gt;Refinery Dashboard • Data awal bersumber dari sheet “Dashboard Refinery” pada file Excel yang diunggah.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const DATA = {&quot;records&quot;: [{&quot;row&quot;: 1, &quot;product&quot;: &quot;A&quot;, &quot;be&quot;: 15.0, &quot;pa&quot;: 0.65, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 34.0, &quot;power&quot;: 8.5, &quot;diesel&quot;: 3.18, &quot;water&quot;: 0.15, &quot;waste&quot;: 18.0, &quot;yield&quot;: 0.944}, {&quot;row&quot;: 1, &quot;product&quot;: &quot;B&quot;, &quot;be&quot;: 15.0, &quot;pa&quot;: 0.65, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 32.38095238095238, &quot;power&quot;: 8.5, &quot;diesel&quot;: 3.18, &quot;water&quot;: 0.15, &quot;waste&quot;: 18.0, &quot;yield&quot;: 0.944}, {&quot;row&quot;: 1, &quot;product&quot;: &quot;C&quot;, &quot;be&quot;: 14.0, &quot;pa&quot;: 0.62, &quot;flowrate&quot;: 3150.0, &quot;steam&quot;: 32.4, &quot;power&quot;: 8.1, &quot;diesel&quot;: 3.03, &quot;water&quot;: 0.14, &quot;waste&quot;: 17.1, &quot;yield&quot;: 0.944}, {&quot;row&quot;: 1, &quot;product&quot;: &quot;D&quot;, &quot;be&quot;: 14.0, &quot;pa&quot;: 0.62, &quot;flowrate&quot;: 3150.0, &quot;steam&quot;: 32.4, &quot;power&quot;: 8.1, &quot;diesel&quot;: 3.03, &quot;water&quot;: 0.14, &quot;waste&quot;: 17.1, &quot;yield&quot;: 0.944}, {&quot;row&quot;: 1, &quot;product&quot;: &quot;E&quot;, &quot;be&quot;: 14.0, &quot;pa&quot;: 0.62, &quot;flowrate&quot;: 3150.0, &quot;steam&quot;: 32.4, &quot;power&quot;: 8.1, &quot;diesel&quot;: 3.03, &quot;water&quot;: 0.14, &quot;waste&quot;: 17.1, &quot;yield&quot;: null}, {&quot;row&quot;: 1, &quot;product&quot;: &quot;F&quot;, &quot;be&quot;: 6.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3300.0, &quot;steam&quot;: 30.9, &quot;power&quot;: 7.7, &quot;diesel&quot;: 2.89, &quot;water&quot;: 0.14, &quot;waste&quot;: 7.2, &quot;yield&quot;: null}, {&quot;row&quot;: 1, &quot;product&quot;: &quot;G&quot;, &quot;be&quot;: 5.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3300.0, &quot;steam&quot;: 30.9, &quot;power&quot;: 7.7, &quot;diesel&quot;: 2.89, &quot;water&quot;: 0.14, &quot;waste&quot;: 6.0, &quot;yield&quot;: null}, {&quot;row&quot;: 2, &quot;product&quot;: &quot;C&quot;, &quot;be&quot;: 11.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 34.0, &quot;power&quot;: 8.95, &quot;diesel&quot;: 3.35, &quot;water&quot;: 0.16, &quot;waste&quot;: 13.8, &quot;yield&quot;: 0.9384}, {&quot;row&quot;: 2, &quot;product&quot;: &quot;D&quot;, &quot;be&quot;: 11.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 34.0, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 13.8, &quot;yield&quot;: 0.9384}, {&quot;row&quot;: 2, &quot;product&quot;: &quot;E&quot;, &quot;be&quot;: 11.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 34.0, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 13.8, &quot;yield&quot;: 0.9384}, {&quot;row&quot;: 2, &quot;product&quot;: &quot;F&quot;, &quot;be&quot;: 6.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 34.0, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 13.8, &quot;yield&quot;: 0.9384}, {&quot;row&quot;: 2, &quot;product&quot;: &quot;G&quot;, &quot;be&quot;: 7.0, &quot;pa&quot;: 0.45, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 34.0, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 13.8, &quot;yield&quot;: 0.9384}, {&quot;row&quot;: 3, &quot;product&quot;: &quot;C&quot;, &quot;be&quot;: 13.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 16.3, &quot;yield&quot;: 93.29}, {&quot;row&quot;: 3, &quot;product&quot;: &quot;D&quot;, &quot;be&quot;: 12.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 16.3, &quot;yield&quot;: 93.29}, {&quot;row&quot;: 3, &quot;product&quot;: &quot;E&quot;, &quot;be&quot;: 11.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 16.3, &quot;yield&quot;: 93.29}, {&quot;row&quot;: 3, &quot;product&quot;: &quot;F&quot;, &quot;be&quot;: 6.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 16.3, &quot;yield&quot;: 93.29}, {&quot;row&quot;: 3, &quot;product&quot;: &quot;G&quot;, &quot;be&quot;: 7.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 16.3, &quot;yield&quot;: 93.29}, {&quot;row&quot;: 4, &quot;product&quot;: &quot;C&quot;, &quot;be&quot;: 15.0, &quot;pa&quot;: 0.6, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 18.8, &quot;yield&quot;: 92.73}, {&quot;row&quot;: 4, &quot;product&quot;: &quot;D&quot;, &quot;be&quot;: 13.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 18.8, &quot;yield&quot;: 92.73}, {&quot;row&quot;: 4, &quot;product&quot;: &quot;E&quot;, &quot;be&quot;: 11.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 18.8, &quot;yield&quot;: 92.73}, {&quot;row&quot;: 4, &quot;product&quot;: &quot;F&quot;, &quot;be&quot;: 7.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 18.8, &quot;yield&quot;: 92.73}, {&quot;row&quot;: 4, &quot;product&quot;: &quot;G&quot;, &quot;be&quot;: 7.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 35.8, &quot;power&quot;: 8.9, &quot;diesel&quot;: 3.3, &quot;water&quot;: 0.2, &quot;waste&quot;: 18.8, &quot;yield&quot;: 92.73}, {&quot;row&quot;: 5, &quot;product&quot;: &quot;C&quot;, &quot;be&quot;: 20.0, &quot;pa&quot;: 0.65, &quot;flowrate&quot;: 2520.0, &quot;steam&quot;: 37.8, &quot;power&quot;: 9.4, &quot;diesel&quot;: 3.5, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 92.18}, {&quot;row&quot;: 5, &quot;product&quot;: &quot;D&quot;, &quot;be&quot;: 15.0, &quot;pa&quot;: 0.6, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 31.7, &quot;power&quot;: 7.9, &quot;diesel&quot;: 3.0, &quot;water&quot;: 0.1, &quot;waste&quot;: 21.0, &quot;yield&quot;: 92.18}, {&quot;row&quot;: 5, &quot;product&quot;: &quot;E&quot;, &quot;be&quot;: 12.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 31.7, &quot;power&quot;: 7.9, &quot;diesel&quot;: 3.0, &quot;water&quot;: 0.1, &quot;waste&quot;: 21.0, &quot;yield&quot;: 92.18}, {&quot;row&quot;: 5, &quot;product&quot;: &quot;F&quot;, &quot;be&quot;: 7.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 37.8, &quot;power&quot;: 9.4, &quot;diesel&quot;: 3.5, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 92.18}, {&quot;row&quot;: 5, &quot;product&quot;: &quot;G&quot;, &quot;be&quot;: 7.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 37.8, &quot;power&quot;: 9.4, &quot;diesel&quot;: 3.5, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 92.18}, {&quot;row&quot;: 6, &quot;product&quot;: &quot;C&quot;, &quot;be&quot;: 20.0, &quot;pa&quot;: 0.7, &quot;flowrate&quot;: 2400.0, &quot;steam&quot;: 40.0, &quot;power&quot;: 10.0, &quot;diesel&quot;: 3.7, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 91.62}, {&quot;row&quot;: 6, &quot;product&quot;: &quot;D&quot;, &quot;be&quot;: 18.0, &quot;pa&quot;: 0.6, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 32.0, &quot;power&quot;: 8.0, &quot;diesel&quot;: 3.0, &quot;water&quot;: 0.1, &quot;waste&quot;: 20.0, &quot;yield&quot;: 91.62}, {&quot;row&quot;: 6, &quot;product&quot;: &quot;E&quot;, &quot;be&quot;: 15.0, &quot;pa&quot;: 0.6, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 32.0, &quot;power&quot;: 8.0, &quot;diesel&quot;: 3.0, &quot;water&quot;: 0.1, &quot;waste&quot;: 20.0, &quot;yield&quot;: 91.62}, {&quot;row&quot;: 6, &quot;product&quot;: &quot;F&quot;, &quot;be&quot;: 8.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 40.0, &quot;power&quot;: 10.0, &quot;diesel&quot;: 3.7, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 91.62}, {&quot;row&quot;: 6, &quot;product&quot;: &quot;G&quot;, &quot;be&quot;: 7.0, &quot;pa&quot;: 0.5, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 37.5, &quot;power&quot;: 10.0, &quot;diesel&quot;: 3.7, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 91.62}, {&quot;row&quot;: 7, &quot;product&quot;: &quot;C&quot;, &quot;be&quot;: 20.0, &quot;pa&quot;: 0.75, &quot;flowrate&quot;: 1920.0, &quot;steam&quot;: 37.5, &quot;power&quot;: 10.6, &quot;diesel&quot;: 4.0, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 91.07}, {&quot;row&quot;: 7, &quot;product&quot;: &quot;D&quot;, &quot;be&quot;: 18.0, &quot;pa&quot;: 0.7, &quot;flowrate&quot;: 2160.0, &quot;steam&quot;: 33.3, &quot;power&quot;: 9.4, &quot;diesel&quot;: 3.5, &quot;water&quot;: 0.2, &quot;waste&quot;: 22.2, &quot;yield&quot;: 91.07}, {&quot;row&quot;: 7, &quot;product&quot;: &quot;E&quot;, &quot;be&quot;: 15.0, &quot;pa&quot;: 0.65, &quot;flowrate&quot;: 2520.0, &quot;steam&quot;: 28.6, &quot;power&quot;: 8.1, &quot;diesel&quot;: 3.0, &quot;water&quot;: 0.1, &quot;waste&quot;: 19.0, &quot;yield&quot;: 91.07}, {&quot;row&quot;: 7, &quot;product&quot;: &quot;F&quot;, &quot;be&quot;: 8.0, &quot;pa&quot;: 0.6, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 37.5, &quot;power&quot;: 10.6, &quot;diesel&quot;: 4.0, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 91.07}, {&quot;row&quot;: 7, &quot;product&quot;: &quot;G&quot;, &quot;be&quot;: 7.0, &quot;pa&quot;: 0.55, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 37.5, &quot;power&quot;: 10.6, &quot;diesel&quot;: 4.0, &quot;water&quot;: 0.2, &quot;waste&quot;: 25.0, &quot;yield&quot;: 91.07}, {&quot;row&quot;: 8, &quot;product&quot;: &quot;C&quot;, &quot;be&quot;: 20.0, &quot;pa&quot;: 0.75, &quot;flowrate&quot;: 2400.0, &quot;steam&quot;: 42.5, &quot;power&quot;: 10.6, &quot;diesel&quot;: 4.0, &quot;water&quot;: 0.2, &quot;waste&quot;: 26.0, &quot;yield&quot;: 90.51}, {&quot;row&quot;: 8, &quot;product&quot;: &quot;D&quot;, &quot;be&quot;: 18.0, &quot;pa&quot;: 0.7, &quot;flowrate&quot;: 2160.0, &quot;steam&quot;: 47.2, &quot;power&quot;: 11.8, &quot;diesel&quot;: 4.4, &quot;water&quot;: 0.2, &quot;waste&quot;: 28.9, &quot;yield&quot;: 90.51}, {&quot;row&quot;: 8, &quot;product&quot;: &quot;E&quot;, &quot;be&quot;: 10.0, &quot;pa&quot;: 0.65, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 42.5, &quot;power&quot;: 10.6, &quot;diesel&quot;: 4.0, &quot;water&quot;: 0.2, &quot;waste&quot;: 26.0, &quot;yield&quot;: 90.51}, {&quot;row&quot;: 8, &quot;product&quot;: &quot;F&quot;, &quot;be&quot;: 8.0, &quot;pa&quot;: 0.6, &quot;flowrate&quot;: 3000.0, &quot;steam&quot;: 42.5, &quot;power&quot;: 10.6, &quot;diesel&quot;: 4.0, &quot;water&quot;: 0.2, &quot;waste&quot;: 26.0, &quot;yield&quot;: 90.51}, {&quot;row&quot;: 8, &quot;product&quot;: &quot;G&quot;, &quot;be&quot;: null, &quot;pa&quot;: null, &quot;flowrate&quot;: null, &quot;steam&quot;: null, &quot;power&quot;: null, &quot;diesel&quot;: null, &quot;water&quot;: null, &quot;waste&quot;: null, &quot;yield&quot;: null}], &quot;cpo&quot;: {&quot;1&quot;: {&quot;ffa&quot;: &quot;4.5&quot;, &quot;pv&quot;: &quot;1.5 max&quot;, &quot;dobi&quot;: &quot;2.3 min&quot;}, &quot;2&quot;: {&quot;ffa&quot;: &quot;5&quot;, &quot;pv&quot;: &quot;2.0 max&quot;, &quot;dobi&quot;: &quot;2.2 min&quot;}, &quot;3&quot;: {&quot;ffa&quot;: &quot;5.5&quot;, &quot;pv&quot;: &quot;2.3 max&quot;, &quot;dobi&quot;: &quot;2.1 min&quot;}, &quot;4&quot;: {&quot;ffa&quot;: &quot;6&quot;, &quot;pv&quot;: &quot;2.6 max&quot;, &quot;dobi&quot;: &quot;2.0 min&quot;}, &quot;5&quot;: {&quot;ffa&quot;: &quot;6.5&quot;, &quot;pv&quot;: &quot;2.6 max&quot;, &quot;dobi&quot;: &quot;1.9 min&quot;}, &quot;6&quot;: {&quot;ffa&quot;: &quot;7&quot;, &quot;pv&quot;: &quot;2.8 max&quot;, &quot;dobi&quot;: &quot;1.8 min&quot;}, &quot;7&quot;: {&quot;ffa&quot;: &quot;7.5&quot;, &quot;pv&quot;: &quot;3.0 max&quot;, &quot;dobi&quot;: &quot;1.6 min&quot;}}};
+const fields = [&quot;be&quot;,&quot;pa&quot;,&quot;flowrate&quot;,&quot;steam&quot;,&quot;power&quot;,&quot;diesel&quot;,&quot;water&quot;,&quot;waste&quot;,&quot;yield&quot;];
+
+function fmt(v){
+  if(v===null || v===undefined || Number.isNaN(Number(v))) return &quot;-&quot;;
+  return Number(v).toLocaleString(&quot;id-ID&quot;,{maximumFractionDigits:2});
+}
+function getRecord(){
+  const r=Number(document.getElementById(&quot;rowSelect&quot;).value);
+  const p=document.getElementById(&quot;productSelect&quot;).value;
+  return DATA.records.find(x=&gt;x.row===r &amp;&amp; x.product===p) || DATA.records.find(x=&gt;x.row===r);
+}
+function populate(){
+  const rows=[...new Set(DATA.records.map(x=&gt;x.row))].sort((a,b)=&gt;a-b);
+  rowSelect.innerHTML=rows.map(r=&gt;`&lt;option value=&quot;${r}&quot;&gt;${r}&lt;/option&gt;`).join(&quot;&quot;);
+  updateProducts();
+}
+function updateProducts(){
+  const r=Number(rowSelect.value);
+  const products=[...new Set(DATA.records.filter(x=&gt;x.row===r).map(x=&gt;x.product))];
+  productSelect.innerHTML=products.map(p=&gt;`&lt;option value=&quot;${p}&quot;&gt;${p}&lt;/option&gt;`).join(&quot;&quot;);
+  loadSelected();
+}
+rowSelect.addEventListener(&quot;change&quot;,updateProducts);
+productSelect.addEventListener(&quot;change&quot;,loadSelected);
+
+function loadSelected(){
+  const d=getRecord(); if(!d) return;
+  fields.forEach(k=&gt;document.getElementById(k).value=d[k]??&quot;&quot;);
+  render(d);
+}
+function render(d){
+  cardFlow.textContent=fmt(d.flowrate); cardSteam.textContent=fmt(d.steam);
+  cardPower.textContent=fmt(d.power); cardYield.textContent=fmt(d.yield);
+  cardBE.textContent=fmt(d.be);
+  mainRow.innerHTML=`&lt;td&gt;&lt;b&gt;${d.row} • Product ${d.product}&lt;/b&gt;&lt;/td&gt;${fields.map(k=&gt;`&lt;td&gt;${k===&quot;yield&quot;?fmt(d[k])+&quot; %&quot;:fmt(d[k])}&lt;/td&gt;`).join(&quot;&quot;)}`;
+  const cpo=DATA.cpo[String(d.row)]||{};
+  cpoGrade.textContent=d.row; cpoFFA.textContent=cpo.ffa||&quot;-&quot;; cpoPV.textContent=cpo.pv||&quot;-&quot;; cpoDOBI.textContent=cpo.dobi||&quot;-&quot;;
+  cpoProduct.textContent=d.product; cpoRow.textContent=d.row;
+  const arr=fields.map(k=&gt;({k,v:Number(d[k])||0})).filter(x=&gt;x.v&gt;0);
+  const max=Math.max(...arr.map(x=&gt;x.v),1);
+  const labels={be:&quot;BE&quot;,pa:&quot;PA&quot;,flowrate:&quot;Flowrate&quot;,steam:&quot;Steam&quot;,power:&quot;Power&quot;,diesel:&quot;Diesel&quot;,water:&quot;Water&quot;,waste:&quot;Waste&quot;,yield:&quot;Yield (%)&quot;};
+  bars.innerHTML=arr.map(x=&gt;`&lt;div class=&quot;chart-row&quot;&gt;&lt;div&gt;${labels[x.k]}&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:${Math.min(100,x.v/max*100)}%&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;${fmt(x.v)}&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;);
+  summary.textContent=`Row Material CPO ${d.row} dengan Product RBDPO ${d.product}: flowrate ${fmt(d.flowrate)} MT/day, steam ${fmt(d.steam)} MT/day, power ${fmt(d.power)} kW/MT, diesel ${fmt(d.diesel)} L/MT, water ${fmt(d.water)} m³/MT, waste ${fmt(d.waste)} kg/MT, dan yield ${fmt(d.yield)} %.`;
+}
+function applyInputs(){
+  const d=getRecord(); if(!d) return;
+  fields.forEach(k=&gt;d[k]=document.getElementById(k).value===&quot;&quot;?null:Number(document.getElementById(k).value));
+  render(d);
+}
+function resetInputs(){ loadSelected(); }
+
+populate();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+  <iframe id="fractination" class="frame" title="RPO to Olein Fract Dashboard"
+          srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;RPO to Olein - Fract Dashboard&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --bg:#f4f7fb; --card:#fff; --primary:#075985; --primary2:#0ea5e9;
+  --text:#17324d; --muted:#64748b; --line:#dbe5ef; --good:#15803d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,#063b5c,#0b78a8);color:white;padding:24px 5%;box-shadow:0 3px 12px #0002}
+header h1{margin:0 0 6px;font-size:28px} header p{margin:0;opacity:.9}
+.wrap{max-width:1250px;margin:24px auto;padding:0 18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #164e6310}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+select{width:100%;padding:13px 14px;border:1px solid #b9c9d8;border-radius:10px;background:white;font-size:16px;color:var(--text)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
+.kpi{background:white;border-radius:15px;padding:18px;border:1px solid var(--line);position:relative;overflow:hidden}
+.kpi:before{content:&quot;&quot;;position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--primary2)}
+.kpi .title{color:var(--muted);font-size:14px;font-weight:700}
+.kpi .value{font-size:30px;font-weight:800;margin-top:9px;color:var(--primary)}
+.kpi .unit{font-size:12px;color:var(--muted);margin-top:3px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.info .box{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}
+h2{font-size:18px;margin:0 0 15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef6fb}
+.note{margin-top:18px;padding:13px 15px;background:#ecfdf5;border-left:4px solid #22c55e;border-radius:8px;color:#166534}
+@media(max-width:800px){
+ .inputs,.info{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){.kpis{grid-template-columns:1fr}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;h1&gt;Quality matrik fractination&lt;/h1&gt;
+  &lt;p&gt;Monitoring parameter operasi berdasarkan Grade RPO dan Grade Olein&lt;/p&gt;
+&lt;/header&gt;
+&lt;div class=&quot;wrap&quot; style=&quot;margin-top:18px;margin-bottom:0;&quot;&gt;
+  &lt;div class=&quot;panel&quot; style=&quot;padding:0;overflow:hidden;&quot;&gt;
+    &lt;img src=&quot;data:image/png;base64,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&quot;
+         alt=&quot;Keterangan RPO dan Product Olein&quot;
+         style=&quot;display:block;width:100%;height:auto;&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;inputs&quot;&gt;
+      &lt;div&gt;
+        &lt;label for=&quot;rpo&quot;&gt;RPO Grade&lt;/label&gt;
+        &lt;select id=&quot;rpo&quot;&gt;
+          &lt;option value=&quot;1&quot;&gt;RPO Grade 1&lt;/option&gt;
+          &lt;option value=&quot;2&quot;&gt;RPO Grade 2&lt;/option&gt;
+          &lt;option value=&quot;3&quot;&gt;RPO Grade 3&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;label for=&quot;olein&quot;&gt;Olein Grade&lt;/label&gt;
+        &lt;select id=&quot;olein&quot;&gt;
+          &lt;option value=&quot;A&quot;&gt;Olein Grade A&lt;/option&gt;&lt;option value=&quot;B&quot;&gt;Olein Grade B&lt;/option&gt;
+          &lt;option value=&quot;C&quot;&gt;Olein Grade C&lt;/option&gt;&lt;option value=&quot;D&quot;&gt;Olein Grade D&lt;/option&gt;
+          &lt;option value=&quot;E&quot;&gt;Olein Grade E&lt;/option&gt;&lt;option value=&quot;F&quot;&gt;Olein Grade F&lt;/option&gt;
+          &lt;option value=&quot;G&quot;&gt;Olein Grade G&lt;/option&gt;&lt;option value=&quot;H&quot;&gt;Olein Grade H&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;kpis&quot;&gt;
+      &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;title&quot;&gt;Flowrate&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;flow&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;MTD&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;title&quot;&gt;Yield&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;yield&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;fraction / %&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;title&quot;&gt;Steam&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;steam&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;kg/ton&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;title&quot;&gt;Power&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;power&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;kWh/ton&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;kpi&quot;&gt;&lt;div class=&quot;title&quot;&gt;Water&lt;/div&gt;&lt;div class=&quot;value&quot; id=&quot;water&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;unit&quot;&gt;m³/ton&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;note&quot; id=&quot;status&quot;&gt;Pilih kombinasi Grade RPO dan Olein untuk menampilkan parameter.&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;info&quot;&gt;
+    &lt;div class=&quot;box&quot;&gt;
+      &lt;h2&gt;Detail Kombinasi&lt;/h2&gt;
+      &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Parameter&lt;/th&gt;&lt;th&gt;Nilai&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;RPO Grade&lt;/td&gt;&lt;td id=&quot;dRpo&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Olein Grade&lt;/td&gt;&lt;td id=&quot;dOlein&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Flowrate&lt;/td&gt;&lt;td id=&quot;dFlow&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Yield&lt;/td&gt;&lt;td id=&quot;dYield&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Steam&lt;/td&gt;&lt;td id=&quot;dSteam&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Power&lt;/td&gt;&lt;td id=&quot;dPower&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Water&lt;/td&gt;&lt;td id=&quot;dWater&quot;&gt;-&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;box&quot;&gt;
+      &lt;h2&gt;Referensi Product Olein&lt;/h2&gt;
+      &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;IV&lt;/th&gt;&lt;th&gt;FFA Max&lt;/th&gt;&lt;th&gt;Cloud Point Max&lt;/th&gt;&lt;/tr&gt;
+        &lt;tbody id=&quot;quality&quot;&gt;&lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const data = {
+ &quot;1&quot;:{
+   A:[3000,.82,30,11.4,.15], B:[2800,.80,32,12,.16], C:[2333,.77,39,15,.19],
+   D:[2211,.75,41,15,.20], E:[2100,.73,43,16,.21], F:[2000,.72,45,17,.23],
+   G:[1909,.66,47,18,.24], H:[1615,.62,56,21,.28]
+ },
+ &quot;2&quot;:{
+   A:[3000,.81,33,12.5,.17], B:[2660,.76,37,14,.19], C:[2217,.732,45,17,.22],
+   D:[2100,.713,47,18,.24], E:[1995,.694,50,19,.25], F:[1900,.684,52,20,.26],
+   G:[1814,.627,55,21,.27], H:[1535,.589,65,25,.32]
+ },
+ &quot;3&quot;:{
+   A:[3000,.80,36,13.7,.18], B:[2527,.722,43,16.2,.21], C:[2106,.695,51,19.5,.26],
+   D:[1995,.677,54,20.6,.27], E:[1895,.659,57,21.7,.28]
+ }
+};
+
+const quality = {
+ A:[56.50,&quot;0.08&quot;,&quot;10.0&quot;], B:[56.70,&quot;0.08&quot;,&quot;9.8&quot;], C:[57.00,&quot;0.08&quot;,&quot;9.0&quot;],
+ D:[57.50,&quot;0.08&quot;,&quot;9.0&quot;], E:[58.00,&quot;0.08&quot;,&quot;7.5&quot;], F:[58.50,&quot;0.08&quot;,&quot;7.0&quot;],
+ G:[59.00,&quot;0.07&quot;,&quot;6.6&quot;], H:[60.00,&quot;0.07&quot;,&quot;6.0&quot;]
+};
+
+const rpoSpec = {
+ &quot;1&quot;:[&quot;52.0 Min&quot;,&quot;0.08 Max&quot;], &quot;2&quot;:[&quot;51.0 Min&quot;,&quot;0.08 Max&quot;], &quot;3&quot;:[&quot;50.5 Min&quot;,&quot;0.08 Max&quot;]
+};
+
+function fmt(x){
+ return Number.isInteger(x) ? x.toLocaleString(&quot;id-ID&quot;) :
+        Number(x).toLocaleString(&quot;id-ID&quot;,{maximumFractionDigits:3});
+}
+function update(){
+ const r=document.getElementById(&quot;rpo&quot;).value, o=document.getElementById(&quot;olein&quot;).value;
+ const v=data[r][o];
+ const ids=[&quot;flow&quot;,&quot;yield&quot;,&quot;steam&quot;,&quot;power&quot;,&quot;water&quot;];
+ ids.forEach((id,i)=&gt;document.getElementById(id).textContent=fmt(v[i]));
+ document.getElementById(&quot;yield&quot;).textContent=fmt(v[1]*100)+&quot;%&quot;;
+ document.getElementById(&quot;dRpo&quot;).textContent=&quot;Grade &quot;+r;
+ document.getElementById(&quot;dOlein&quot;).textContent=&quot;Grade &quot;+o;
+ document.getElementById(&quot;dFlow&quot;).textContent=fmt(v[0])+&quot; MTD&quot;;
+ document.getElementById(&quot;dYield&quot;).textContent=fmt(v[1]*100)+&quot;%&quot;;
+ document.getElementById(&quot;dSteam&quot;).textContent=fmt(v[2])+&quot; kg/ton&quot;;
+ document.getElementById(&quot;dPower&quot;).textContent=fmt(v[3])+&quot; kWh/ton&quot;;
+ document.getElementById(&quot;dWater&quot;).textContent=fmt(v[4])+&quot; m³/ton&quot;;
+ document.getElementById(&quot;status&quot;).textContent=`Kombinasi RPO Grade ${r} → Olein Grade ${o} berhasil ditampilkan. RPO IV: ${rpoSpec[r][0]}, FFA: ${rpoSpec[r][1]}.`;
+ document.getElementById(&quot;quality&quot;).innerHTML=Object.entries(quality).map(([g,q])=&gt;
+   `&lt;tr&gt;&lt;td&gt;&lt;b&gt;${g}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${q[0]}&lt;/td&gt;&lt;td&gt;${q[1]}&lt;/td&gt;&lt;td&gt;${q[2]}&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;);
+}
+document.getElementById(&quot;rpo&quot;).addEventListener(&quot;change&quot;,update);
+document.getElementById(&quot;olein&quot;).addEventListener(&quot;change&quot;,update);
+update();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+</div>
+
+<script>
+function showDashboard(name) {
+  document.querySelectorAll('.frame').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(el => el.classList.remove('active'));
+
+  document.getElementById(name).classList.add('active');
+
+  if (name === 'refinery') {
+    document.getElementById('btnRefinery').classList.add('active');
+  } else {
+    document.getElementById('btnFractination').classList.add('active');
+  }
+}
+</script>
+</body>
+</html>
